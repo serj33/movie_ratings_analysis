@@ -5,17 +5,14 @@ from pathlib import Path
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-DEFAULT_CSV_PATH = ROOT_DIR / "data" / "source.csv"
+DEFAULT_CSV_PATH = ROOT_DIR / "data" / "IMDb_All_Genres_etf_clean1.csv"
 
 
 def load_movies(file_path=DEFAULT_CSV_PATH):
     """Прочитать CSV и вернуть список словарей (по одному на фильм)."""
     path = Path(file_path)
     if not path.exists():
-        raise FileNotFoundError(
-            f"Не найден файл данных: {path}. Поместите CSV в папку data "
-            "и назовите его source.csv."
-        )
+        raise FileNotFoundError(f"Не найден файл данных: {path}")
 
     with path.open("r", encoding="utf-8-sig", newline="") as csv_file:
         reader = csv.DictReader(csv_file)
