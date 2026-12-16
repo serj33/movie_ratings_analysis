@@ -3,6 +3,10 @@
 from collections import defaultdict
 from pathlib import Path
 
+import matplotlib
+
+# Файлы сохраняются напрямую, поэтому интерактивный GUI-бэкенд не нужен.
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -43,6 +47,8 @@ def calculate_row_count(rows):
 
 def calculate_average_rating(rows):
     """Средний рейтинг всех фильмов."""
+    if not rows:
+        raise ValueError("Нет фильмов для расчёта среднего рейтинга.")
     ratings = [to_float(row["Rating"], "Rating") for row in rows]
     return average(ratings)
 
@@ -67,7 +73,10 @@ def calculate_average_by_year(rows):
     """Рассчитать средний рейтинг фильмов отдельно для каждого года."""
     grouped_values = defaultdict(list)
     for row in rows:
-        year = int(to_float(row["Year"], "Year"))
+        year_value = to_float(row["Year"], "Year")
+        if not year_value.is_integer():
+            raise ValueError(f"Год должен быть целым числом: {year_value}")
+        year = int(year_value)
         rating = to_float(row["Rating"], "Rating")
         grouped_values[year].append(rating)
 
@@ -93,6 +102,8 @@ def compare_two_categories(category_averages, first, second):
 
 def calculate_mean_absolute_deviation(rows, overall_average):
     """Среднее абсолютное отклонение рейтингов от общего среднего."""
+    if not rows:
+        raise ValueError("Нет фильмов для расчёта среднего абсолютного отклонения.")
     deviations = [
         abs(to_float(row["Rating"], "Rating") - overall_average)
         for row in rows

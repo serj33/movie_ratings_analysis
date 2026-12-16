@@ -27,7 +27,10 @@ def load_movies(file_path=DEFAULT_CSV_PATH):
                 + ", ".join(sorted(missing_columns))
             )
 
-        return list(reader)
+        rows = list(reader)
+        if any(None in row for row in rows):
+            raise ValueError("В CSV есть строки с лишними значениями без заголовков.")
+        return rows
 
 
 if __name__ == "__main__":
